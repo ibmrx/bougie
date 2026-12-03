@@ -9,6 +9,7 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 /* Mobile Optimization */
 @media (max-width: 768px) {
     .btn, button { min-height: 48px; font-size: 1rem; }
@@ -18,29 +19,6 @@
     .checkbox-group input { width: 20px; height: 20px; }
     .step { display: flex; align-items: center; gap: 0.75rem; text-align: left; }
     .step-number { margin: 0; width: 32px; height: 32px; }
-   .payment-options {
-    display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.payment-option {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.payment-option stripe-buy-button {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-top: 0.5rem;
-}
     .modal-content { width: 95%; }
     .container { padding: 0 1rem 2rem; }
     .form-title { font-size: 1.25rem; }
@@ -55,6 +33,7 @@
     .logo img { height: 35px; }
     .logo-text { font-size: 1rem; }
 }
+
 html {
     scroll-behavior: smooth;
 }
@@ -400,36 +379,10 @@ textarea.form-control {
     gap: 0.75rem;
     cursor: pointer;
     font-weight: normal;
-    margin-bottom: 0;
-}
-
-.checkbox-group input, .radio-group input {
-    width: 18px;
-    height: 18px;
-    margin-top: 0.125rem;
-    cursor: pointer;
-    accent-color: #9b8e6e;
-   
-}
-
-/* Fix checkbox sizes - add this */
-.checkbox-group {
-    margin: 1rem 0;
-    padding: 1rem;
-    background: #faf9f5;
-    border-radius: 12px;
-}
-
-.checkbox-group label {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    cursor: pointer;
-    font-weight: normal;
     margin: 0;
 }
 
-.checkbox-group input[type="checkbox"] {
+.checkbox-group input[type="checkbox"], .radio-group input {
     width: 18px;
     height: 18px;
     min-width: 18px;
@@ -895,4 +848,41 @@ textarea.form-control {
         box-shadow: none;
         border: 1px solid #ddd;
     }
+}
+
+/* Center payment card & Stripe button */
+.payment-options {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.payment-options > .payment-option:only-child {
+    flex: 0 1 420px !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+}
+
+.payment-option {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border: 2px solid #dcdad5;
+    border-radius: 12px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-option stripe-buy-button {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-top: 0.5rem !important;
 }
