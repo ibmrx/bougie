@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Italy Application - AdmissionConReda</title>
-    <link rel="icon" type="image/png" href="https://uploads.onecompiler.io/437muad7y/44hebd2ut/icon.png">
+    <link rel="icon" type="image/png" href="https://uploads.onecompiler.io/437muad7y/1796299090199/logo%20cropped.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
@@ -136,8 +136,8 @@
     <header class="header">
         <div class="header-container">
             <div class="logo">
-                <img src="https://uploads.onecompiler.io/437muad7y/44hafv45b/blogo.jpg" alt="AdmissionConReda Logo">
-                <div class="logo-text">Bougie <span>Immigration</span></div>
+                <img src="https://uploads.onecompiler.io/437muad7y/1796298889290/logo.jpg" alt="AdmissionConReda Logo">
+                <div class="logo-text">Admission Con <span>Reda</span></div>
             </div>
             <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
         </div>
@@ -156,7 +156,7 @@
         <div id="step1" class="form-card">
             <h2 class="form-title">Italy Study Application</h2>
             <div class="warning-box"><i class="fas fa-exclamation-triangle"></i> All documents must be certified by the Ministry of Education and Foreign Affairs. Submission is final and cannot be modified.</div>
-            <div class="checkbox-group"><label><input type="checkbox" id="confirmCertified"> I confirm that all information provided is correct and all documents are certified by the Ministry of Education and Foreign Affairs as required.</label></div>
+            <div class="checkbox-group"><label><input type="checkbox" id="confirmCertified"> I confirm that all information provided is correct and all documents are apostilled or certified by the Ministry of Education and Foreign Affairs as required.</label></div>
             <div class="checkbox-group"><label><input type="checkbox" id="confirmFinal"> I understand that this submission is final and I cannot go back or modify my application after submission.</label></div>
             <div class="button-group"><button id="startBtn" class="btn btn-primary" disabled>Start Application</button></div>
         </div>
@@ -175,7 +175,7 @@
             </div>
             <div class="form-row">
                 <div class="form-group"><label>Baccalaureate Date of Completion <span class="required">*</span></label><input type="month" id="bacDate"></div>
-                <div class="form-group"><label>Applying Degree <span class="required">*</span></label><select id="degree"><option value="">Select</option><option value="Bachelor">Bachelor</option><option value="Master">Master</option></select></div>
+                <div class="form-group"><label>Applying Degree <span class="required">*</span></label><select id="degree"><option value="">Select</option><option value="Bachelor">Bachelor</option><!-- <option value="Master">Master</option>--></select></div>
             </div>
             <div class="form-row">
                 <div class="form-group"><label>Phone Number <span class="required">*</span></label><input type="tel" id="phone" placeholder="+213 XX XX XX XX XX"></div>
@@ -197,9 +197,20 @@
         <!-- Step 4: Payment -->
         <div id="step4" class="form-card hidden">
             <h2 class="form-title">Payment</h2>
-            <div class="form-subtitle">Total Service Fee: 35,000 DA</div>
+            <div class="form-subtitle">Total Service Fee: 15,000 DA (50 EURO)</div>
             <div class="payment-options">
-                <div class="payment-option" data-payment="ccp"><i class="fas fa-university"></i><h4>CCP</h4><p>40253214 Clé 56</p></div>
+                <div class="payment-option" data-payment="stripe">
+    <i class="fab fa-stripe"></i>
+    <h4>Credit / Debit Card</h4>
+    <p>Secure payment powered by Stripe</p>
+
+    <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+
+    <stripe-buy-button
+        buy-button-id="buy_btn_1UiZXkInxD8aqkoB8QXcK24x"
+        publishable-key="pk_live_51Sr1iiInxD8aqkoBVcwwh7Sz1Eje7bHO7xyLDekeRgkQpmwkxoqw5FXOYnxFgR9laDqpMGWYjsKST5fjjqtqk6rd00C5efpin6">
+    </stripe-buy-button>
+</div>
                 <div class="payment-option" data-payment="baridimob"><i class="fas fa-mobile-alt"></i><h4>Baridimob</h4><p>00799999004025321435</p></div>
             </div>
             <div class="button-group">
@@ -245,10 +256,10 @@
         <div class="modal-content">
             <div class="modal-header"><h3>Contract Agreement</h3><button id="closeContractBtn" class="modal-close">&times;</button></div>
             <div class="modal-body">
-                <p><strong>Objet du contrat :</strong> Le bureau AdmissionConReda s'engage a accompagner l'etudiant dans :</p>
-                <ul><li>La recherche de trois (03) universites en Italie</li><li>La preparation et la soumission de la demande d'admission aupres de ces universites</li><li>La recherche d'opportunites de bourses d'etudes</li></ul>
-                <p><strong>Paiement :</strong> 35,000 DA - non-remboursable.</p>
-                <p>Les frais d'admission des universites sont a la charge exclusive de l'etudiant.</p>
+                <p><strong>Objet du contrat :</strong> AdmissionConReda is committed to supporting students throughout the following processes :</p>
+                <ul><li>Identifying five (05) universities in Italy that match the student's academic profile</li><li>Preparing and submitting admission applications to the selected universities</li></ul>
+                <p><strong>Paiement :</strong> 15000 DA (50 EURO) - Non-refundable.</p>
+                <p>University application fees are the sole responsibility of the student.</p>
             </div>
             <div class="modal-footer"><button id="acceptContractBtn" class="btn btn-primary">I Understand</button></div>
         </div>
