@@ -1,5 +1,5 @@
 /**
- * Bougie Immigration - Application Form Handler
+ * AdmissionConReda - Application Form Handler
  */
 
 // Global state
@@ -170,7 +170,7 @@ async function sendConfirmationEmail(application, appNumber, deadline) {
     const templateParams = {
         to_email: application.email,
         reply_to: application.email,
-        subject: 'Application Confirmation - Bougie Immigration',
+        subject: 'Application Confirmation - AdmissionConReda',
         firstName: application.first_name,
         lastName: application.last_name,
         applicationNumber: appNumber,
