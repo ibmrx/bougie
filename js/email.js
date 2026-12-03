@@ -1,15 +1,15 @@
 /**
- * Bougie Immigration - Email Service
+ * AdmissionConReda - Email Service
  * Handles all email communications via Resend API
  * 
  * API Key: re_UGbnfq94_KrG2rVQMhkbiGSkTGH9P62iR
- * From Email: Bougie Immigration <onboarding@resend.dev>
+ * From Email: AdmissionConReda <onboarding@resend.dev>
  */
 
 // Resend API Configuration
 const RESEND_CONFIG = {
     apiKey: 're_UGbnfq94_KrG2rVQMhkbiGSkTGH9P62iR',
-    fromEmail: 'Bougie Immigration <onboarding@resend.dev>',
+    fromEmail: 'AdmissionConReda <onboarding@resend.dev>',
     baseUrl: 'https://api.resend.com/emails'
 };
 
@@ -111,12 +111,12 @@ function generateConfirmationEmail(data) {
         <body>
             <div class="container">
                 <div class="header">
-                    <h1>Bougie Immigration</h1>
+                    <h1>AdmissionConReda</h1>
                     <p>Application Confirmation</p>
                 </div>
                 <div class="content">
                     <p>Dear <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>,</p>
-                    <p>Thank you for submitting your application to Bougie Immigration. We have successfully received your application and all accompanying documents.</p>
+                    <p>Thank you for submitting your application to AdmissionConReda. We have successfully received your application and all accompanying documents.</p>
                     
                     <div class="application-number">
                         <p style="margin: 0 0 5px;">Your Application Number</p>
@@ -149,9 +149,9 @@ function generateConfirmationEmail(data) {
                     <p style="font-size: 12px; color: #6b6a66; margin-top: 20px;">Please keep this email for your records. You will need your application number to check your status.</p>
                 </div>
                 <div class="footer">
-                    <p>Bougie Immigration - Professional Study Immigration Services</p>
+                    <p>AdmissionConReda - Professional Study Immigration Services</p>
                     <p>Phone: 07 70 61 41 98 | Instagram: @bougie_immigration06</p>
-                    <p>&copy; ${new Date().getFullYear()} Bougie Immigration. All rights reserved.</p>
+                    <p>&copy; ${new Date().getFullYear()} AdmissionConReda. All rights reserved.</p>
                 </div>
             </div>
         </body>
@@ -182,7 +182,7 @@ function generateApprovalEmail(data) {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Application Approved - Bougie Immigration</title>
+            <title>Application Approved - AdmissionConReda</title>
             <style>
                 body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4eddb; margin: 0; padding: 20px; }
                 .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
@@ -236,9 +236,9 @@ function generateApprovalEmail(data) {
                     <p style="font-size: 12px; color: #6b6a66; margin-top: 20px;">If you have any questions, please contact our support team.</p>
                 </div>
                 <div class="footer">
-                    <p>Bougie Immigration - Professional Study Immigration Services</p>
+                    <p>AdmissionConReda - Professional Study Immigration Services</p>
                     <p>Phone: 07 70 61 41 98 | Instagram: @bougie_immigration06</p>
-                    <p>&copy; ${new Date().getFullYear()} Bougie Immigration. All rights reserved.</p>
+                    <p>&copy; ${new Date().getFullYear()} AdmissionConReda. All rights reserved.</p>
                 </div>
             </div>
         </body>
@@ -270,7 +270,7 @@ function generateRejectionEmail(data) {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Application Status Update - Bougie Immigration</title>
+            <title>Application Status Update - AdmissionConReda</title>
             <style>
                 body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4eddb; margin: 0; padding: 20px; }
                 .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
@@ -297,7 +297,7 @@ function generateRejectionEmail(data) {
                 </div>
                 <div class="content">
                     <p>Dear <strong>${escapeHtml(firstName)} ${escapeHtml(lastName)}</strong>,</p>
-                    <p>Thank you for submitting your application to Bougie Immigration. After careful review, we regret to inform you that we are unable to proceed with your application at this time.</p>
+                    <p>Thank you for submitting your application to AdmissionConReda. After careful review, we regret to inform you that we are unable to proceed with your application at this time.</p>
                     
                     <div style="text-align: center;">
                         <div class="status-badge">✗ NOT APPROVED</div>
@@ -330,9 +330,9 @@ function generateRejectionEmail(data) {
                     <p style="font-size: 12px; color: #6b6a66; margin-top: 20px;">If you have any questions, please contact our support team.</p>
                 </div>
                 <div class="footer">
-                    <p>Bougie Immigration - Professional Study Immigration Services</p>
+                    <p>AdmissionConReda - Professional Study Immigration Services</p>
                     <p>Phone: 07 70 61 41 98 | Instagram: @bougie_immigration06</p>
-                    <p>&copy; ${new Date().getFullYear()} Bougie Immigration. All rights reserved.</p>
+                    <p>&copy; ${new Date().getFullYear()} AdmissionConReda. All rights reserved.</p>
                 </div>
             </div>
         </body>
@@ -358,7 +358,7 @@ async function sendConfirmationEmail(application) {
     
     return sendEmail(
         application.email,
-        'Application Confirmation - Bougie Immigration',
+        'Application Confirmation - AdmissionConReda',
         html
     );
 }
@@ -380,7 +380,7 @@ async function sendApprovalEmail(application) {
     
     return sendEmail(
         application.email,
-        'Application Approved - Bougie Immigration',
+        'Application Approved - AdmissionConReda',
         html
     );
 }
@@ -404,7 +404,7 @@ async function sendRejectionEmail(application, reason) {
     
     return sendEmail(
         application.email,
-        'Application Status Update - Bougie Immigration',
+        'Application Status Update - AdmissionConReda',
         html
     );
 }
