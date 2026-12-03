@@ -175,13 +175,13 @@
             </div>
             <div class="form-row">
                 <div class="form-group"><label>Baccalaureate Date of Completion <span class="required">*</span></label><input type="month" id="bacDate"></div>
-                <div class="form-group"><label>Applying Degree <span class="required">*</span></label><select id="degree"><option value="">Select</option><option value="Bachelor">Bachelor</option><!-- <option value="Master">Master</option>--></select></div>
+                <div class="form-group"><label>Applying Degree<input type="text" value="Bachelor" readonly style="background:#f4eddb"><div>
             </div>
             <div class="form-row">
                 <div class="form-group"><label>Phone Number <span class="required">*</span></label><input type="tel" id="phone" placeholder="+213 XX XX XX XX XX"></div>
                 <div class="form-group"><label>Email <span class="required">*</span></label><input type="email" id="email" placeholder="you@example.com"></div>
             </div>
-            <div class="form-group"><label>Selected Courses <span class="required">*</span></label><textarea id="courses" rows="3" placeholder="List the courses you are applying for..."></textarea></div>
+            <div class="form-group"><label>Previously Enrolled Courses (Eg: Computer Engineering)<span class="required">*</span></label><textarea id="courses" rows="3" placeholder="List the courses you are applying for..."></textarea></div>
             <div class="button-group"><button class="btn btn-secondary prevBtn">Previous</button><button class="btn btn-primary nextBtn">Next</button></div>
         </div>
 
@@ -211,7 +211,11 @@
         publishable-key="pk_live_51Sr1iiInxD8aqkoBVcwwh7Sz1Eje7bHO7xyLDekeRgkQpmwkxoqw5FXOYnxFgR9laDqpMGWYjsKST5fjjqtqk6rd00C5efpin6">
     </stripe-buy-button>
 </div>
-                <div class="payment-option" data-payment="baridimob"><i class="fas fa-mobile-alt"></i><h4>Baridimob</h4><p>00799999004025321435</p></div>
+                <div class="payment-option" data-payment="baridimob">
+    <img src="https://logowik.com/content/uploads/images/baridimob2693.logowik.com.webp" alt="Baridimob Logo" class="payment-logo">
+    <h4>Baridimob</h4>
+    <p>00799999004025321435</p>
+</div>
             </div>
             <div class="button-group">
                 <button id="payNowBtn" class="btn btn-primary">Pay Now - Upload Receipt</button>
