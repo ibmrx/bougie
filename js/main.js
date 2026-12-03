@@ -1,5 +1,5 @@
 /**
- * Bougie Immigration - Main JavaScript
+ * AdmissionConReda - Main JavaScript
  * Shared functionality across all pages
  * Handles navigation, notifications, modals, and common utilities
  */
@@ -7,9 +7,9 @@
 // Global state
 let BougieApp = {
     config: {
-        companyName: 'Bougie Immigration',
-        phoneNumber: '07 70 61 41 98',
-        instagram: '@bougie_immigration06',
+        companyName: 'AdmissionConReda',
+        phoneNumber: '+39 351 471 9468',
+        instagram: '@ibmrx',
         email: 'benlassousmohamedreda@gmail.com',
         colors: {
             primary: '#2c2b28',
@@ -40,7 +40,7 @@ function initMain() {
     // Set current year in footer
     setCurrentYear();
     
-    console.log('Bougie Immigration - Application initialized');
+    console.log('AdmissionConReda - Application initialized');
 }
 
 /**
