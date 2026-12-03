@@ -18,7 +18,29 @@
     .checkbox-group input { width: 20px; height: 20px; }
     .step { display: flex; align-items: center; gap: 0.75rem; text-align: left; }
     .step-number { margin: 0; width: 32px; height: 32px; }
-    .payment-options { grid-template-columns: 1fr; }
+   .payment-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.payment-option {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.payment-option stripe-buy-button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+}
     .modal-content { width: 95%; }
     .container { padding: 0 1rem 2rem; }
     .form-title { font-size: 1.25rem; }
