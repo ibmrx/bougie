@@ -488,9 +488,7 @@ function validateStep3() {
 }
 
 function validateStep4() {
-    if (!selectedPaymentMethod) {
-        showError('Please select a payment method.');
-        return false;
+if (!selectedPaymentMethod && document.querySelectorAll('.payment-option').length > 0) {
     }
     
     if (paymentStatus === 'paid_pending') {
