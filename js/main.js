@@ -8,9 +8,9 @@
 let BougieApp = {
     config: {
         companyName: 'AdmissionConReda',
-        phoneNumber: '+39 351 471 9468',
-        instagram: '@ibmrx',
-        email: 'benlassousmohamedreda@gmail.com',
+        phoneNumber: '05 60 59 05 60',
+        instagram: '@admissionconreda',
+        email: 'admissionconreda@gmail.com',
         colors: {
             primary: '#2c2b28',
             secondary: '#dcdad5',
