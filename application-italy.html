@@ -211,15 +211,10 @@
         publishable-key="pk_live_51Sr1iiInxD8aqkoBVcwwh7Sz1Eje7bHO7xyLDekeRgkQpmwkxoqw5FXOYnxFgR9laDqpMGWYjsKST5fjjqtqk6rd00C5efpin6">
     </stripe-buy-button>
 </div>
-                <div class="payment-option" data-payment="strip">
-    <h4>Baridimob</h4>
-    <p>00799999004025321435</p>
-    <p>It is mandatory to download the reciept and upload it.</p>
-</div>
             </div>
-            <div class="button-group">
-                <button id="payNowBtn" class="btn btn-primary">Pay Now - Upload Receipt</button>
-                <button id="payLaterBtn" class="btn btn-secondary">Pay Later - Contact Agency</button>
+                <p><strong>CCP:</strong> 40253214 Clé 56</p>
+                <p><strong>Baridimob:</strong> 00799999004025321435</p>
+                <div class="warning-box" style="margin-top:0.5rem"><i class="fas fa-clock"></i> You have 3 days to complete payment, otherwise your application will be automatically refused.</div>
             </div>
             <br>
             <div id="receiptUpload" class="hidden">
@@ -231,12 +226,13 @@
                    <div id="receiptPreview" style="margin-top: 10px;"></div>
                    <input type="hidden" id="receiptUrl" name="receiptUrl">
                </div>
+                            <div class="button-group">
+                <button id="payNowBtn" class="btn btn-primary">Pay Now - Upload Receipt</button>
+                <button id="payLaterBtn" class="btn btn-secondary">Pay Later - Contact Agency</button>
+            </div>
            </div>
             <div class="bank-details">
-                <p><strong>CCP:</strong> 40253214 Clé 56</p>
-                <p><strong>Baridimob:</strong> 00799999004025321435</p>
-                <div class="warning-box" style="margin-top:0.5rem"><i class="fas fa-clock"></i> You have 3 days to complete payment, otherwise your application will be automatically refused.</div>
-            </div>
+                
             <div class="button-group"><button class="btn btn-secondary prevBtn">Previous</button><button class="btn btn-primary nextBtn" id="paymentNextBtn" disabled>Next</button></div>
         </div>
 
