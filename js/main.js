@@ -525,7 +525,7 @@ function addFavicon() {
     const favicon = document.createElement('link');
     favicon.rel = 'icon';
     favicon.type = 'image/x-icon';
-    favicon.href = 'https://uploads.onecompiler.io/437muad7y/44hafv45b/blogo.jpg';
+    favicon.href = 'https://uploads.onecompiler.io/437muad7y/1796298889290/logo.jpg';
     document.head.appendChild(favicon);
 }
 
