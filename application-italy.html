@@ -256,18 +256,35 @@
     </div>
 
     <!-- Contract Modal -->
-    <div id="contractModal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header"><h3>Contract Agreement</h3><button id="closeContractBtn" class="modal-close">&times;</button></div>
-            <div class="modal-body">
-                <p><strong>Objet du contrat :</strong> AdmissionConReda is committed to supporting students throughout the following processes :</p>
-                <ul><li>Identifying five (05) universities in Italy that match the student's academic profile</li><li>Preparing and submitting admission applications to the selected universities</li></ul>
-                <p><strong>Paiement :</strong> 15000 DA (50 EURO) - Non-refundable.</p>
-                <p>University application fees are the sole responsibility of the student.</p>
+<div id="contractModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Contract Agreement</h3>
+            <button id="closeContractBtn" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="contract-agreement">
+                <div class="contract-section">
+                    <h4>Scope of the Contract</h4>
+                    <p>AdmissionConReda is committed to supporting students throughout the following processes:</p>
+                    <ul class="contract-list">
+                        <li>Identifying five (05) universities in Italy that match the student's academic profile</li>
+                        <li>Preparing and submitting admission applications to the selected universities</li>
+                    </ul>
+                </div>
+
+                <div class="contract-section">
+                    <h4>Payment</h4>
+                    <p class="contract-fee"><strong>15,000 DA (50 EURO)</strong> &mdash; <span>Non-refundable.</span></p>
+                    <p class="contract-note">University application fees are the sole responsibility of the student.</p>
+                </div>
             </div>
-            <div class="modal-footer"><button id="acceptContractBtn" class="btn btn-primary">I Understand</button></div>
+        </div>
+        <div class="modal-footer">
+            <button id="acceptContractBtn" class="btn btn-primary">I Understand</button>
         </div>
     </div>
+</div>
 
     <!-- Success Modal -->
     <div id="successModal" class="success-overlay">
