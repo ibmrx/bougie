@@ -194,48 +194,59 @@
             <div class="button-group"><button class="btn btn-secondary prevBtn">Previous</button><button class="btn btn-primary nextBtn">Next</button></div>
         </div>
 
-        <!-- Step 4: Payment -->
-        <div id="step4" class="form-card hidden">
-            <h2 class="form-title">Payment</h2>
-            <div class="form-subtitle">Total Service Fee: 15,000 DA (50 EURO)</div>
-            <div class="payment-options">
-                <div class="payment-option" data-payment="stripe">
-    <i class="fab fa-stripe"></i>
-    <h4>Credit / Debit Card</h4>
-    <p>Secure payment powered by Stripe</p>
+       <!-- Step 4: Payment -->
+<div id="step4" class="form-card hidden">
+    <h2 class="form-title">Payment</h2>
+    <div class="form-subtitle">Total Service Fee: 15,000 DA (50 EURO)</div>
+    <div class="payment-options">
+        <div class="payment-option" data-payment="stripe">
+            <i class="fab fa-stripe"></i>
+            <h4>Credit / Debit Card</h4>
+            <p>Secure payment powered by Stripe</p>
 
-    <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+            <script async src="https://js.stripe.com/v3/buy-button.js"></script>
 
-    <stripe-buy-button
-        buy-button-id="buy_btn_1UiZXkInxD8aqkoB8QXcK24x"
-        publishable-key="pk_live_51Sr1iiInxD8aqkoBVcwwh7Sz1Eje7bHO7xyLDekeRgkQpmwkxoqw5FXOYnxFgR9laDqpMGWYjsKST5fjjqtqk6rd00C5efpin6">
-    </stripe-buy-button>
-</div>
-            </div>
-                <p><strong>CCP:</strong> 40253214 Clé 56</p>
-                <p><strong>Baridimob:</strong> 00799999004025321435</p>
-                <div class="warning-box" style="margin-top:0.5rem"><i class="fas fa-clock"></i> You have 3 days to complete payment, otherwise your application will be automatically refused.</div>
-            </div>
-            <br>
-            <div id="receiptUpload" class="hidden">
-               <div class="form-group">
-                   <label>Payment Proof <span class="required">*</span></label>
-                   <button type="button" id="uploadReceiptBtn" class="btn btn-primary" style="width: 100%;">
-                       <i class="fas fa-cloud-upload-alt"></i> Upload Payment Receipt
-                   </button>
-                   <div id="receiptPreview" style="margin-top: 10px;"></div>
-                   <input type="hidden" id="receiptUrl" name="receiptUrl">
-               </div>
-                            <div class="button-group">
-                <button id="payNowBtn" class="btn btn-primary">Pay Now - Upload Receipt</button>
-                <button id="payLaterBtn" class="btn btn-secondary">Pay Later - Contact Agency</button>
-            </div>
-           </div>
-            <div class="bank-details">
-                
-            <div class="button-group"><button class="btn btn-secondary prevBtn">Previous</button><button class="btn btn-primary nextBtn" id="paymentNextBtn" disabled>Next</button></div>
+            <stripe-buy-button
+                buy-button-id="buy_btn_1UiZXkInxD8aqkoB8QXcK24x"
+                publishable-key="pk_live_51Sr1iiInxD8aqkoBVcwwh7Sz1Eje7bHO7xyLDekeRgkQpmwkxoqw5FXOYnxFgR9laDqpMGWYjsKST5fjjqtqk6rd00C5efpin6">
+            </stripe-buy-button>
         </div>
+        <div class="payment-option" data-payment="baridimob">
+            <img src="https://logowik.com/content/uploads/images/baridimob2693.logowik.com.webp" alt="Baridimob Logo" class="payment-logo">
+            <h4>Baridimob</h4>
+            <p>00799999004025321435</p>
+        </div>
+    </div>
 
+    <div class="button-group">
+        <button type="button" id="payNowBtn" class="btn btn-primary">Pay Now - Upload Receipt</button>
+        <button type="button" id="payLaterBtn" class="btn btn-secondary">Pay Later - Contact Agency</button>
+    </div>
+
+    <div id="receiptUpload" class="hidden" style="margin-top: 1rem;">
+        <div class="form-group">
+            <label>Payment Proof <span class="required">*</span></label>
+            <button type="button" id="uploadReceiptBtn" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-cloud-upload-alt"></i> Upload Payment Receipt
+            </button>
+            <div id="receiptPreview" style="margin-top: 10px;"></div>
+            <input type="hidden" id="receiptUrl" name="receiptUrl">
+        </div>
+    </div>
+
+    <div class="bank-details">
+        <p><strong>CCP:</strong> 40253214 Clé 56</p>
+        <p><strong>Baridimob:</strong> 00799999004025321435</p>
+        <div class="warning-box" style="margin-top:0.5rem">
+            <i class="fas fa-clock"></i> You have 3 days to complete payment, otherwise your application will be automatically refused.
+        </div>
+    </div>
+
+    <div class="button-group">
+        <button type="button" class="btn btn-secondary prevBtn">Previous</button>
+        <button type="button" class="btn btn-primary nextBtn" id="paymentNextBtn" disabled>Next</button>
+    </div>
+</div>
         <!-- Step 5: Contract & Signature -->
         <div id="step5" class="form-card hidden">
             <h2 class="form-title">Contract & Digital Signature</h2>
