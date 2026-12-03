@@ -1,5 +1,5 @@
 /**
- * Bougie Immigration - Application Status Lookup
+ * AdmissionConReda - Application Status Lookup
  * Connects to Supabase database to fetch real application data
  */
 
