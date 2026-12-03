@@ -691,24 +691,6 @@
                 description: `Your application was successfully submitted on ${formatDate(application.created_at)}`
             });
             
-            // Payment status
-            if (application.payment_status === 'paid') {
-                timelineItems.push({
-                    title: 'Payment Received',
-                    date: application.payment_date || application.created_at,
-                    icon: 'fa-credit-card',
-                    description: 'Payment has been verified and received.'
-                });
-            } else if (application.payment_status === 'pending') {
-                const deadline = application.payment_deadline;
-                timelineItems.push({
-                    title: 'Payment Pending',
-                    date: deadline,
-                    icon: 'fa-clock',
-                    description: `Payment required within 3 days of submission.`
-                });
-            }
-            
             // Decision
             if (application.application_status === 'approved') {
                 timelineItems.push({
