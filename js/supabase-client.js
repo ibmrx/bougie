@@ -1,5 +1,5 @@
 /**
- * Bougie Immigration - Supabase Client
+ * AdmissionConReda - Supabase Client
  * Complete database operations, file storage, and email integration
  */
 
@@ -393,7 +393,7 @@ async function sendEmail(emailData) {
  * @returns {Promise<boolean>} Success status
  */
 async function sendConfirmationEmail(application) {
-    const subject = `Application Confirmation - Bougie Immigration (${application.application_number})`;
+    const subject = `Application Confirmation - AdmissionConReda (${application.application_number})`;
     
     const html = `
         <!DOCTYPE html>
@@ -401,7 +401,7 @@ async function sendConfirmationEmail(application) {
         <head><meta charset="UTF-8"><title>Application Confirmation</title></head>
         <body style="font-family: Arial, sans-serif; background: #f4eddb; padding: 20px;">
             <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; padding: 30px;">
-                <h1 style="color: #2c2b28;">Bougie Immigration</h1>
+                <h1 style="color: #2c2b28;">AdmissionConReda</h1>
                 <h2>Application Received</h2>
                 <p>Dear ${application.first_name} ${application.last_name},</p>
                 <p>Thank you for submitting your application. Your application has been received and is being processed.</p>
@@ -411,7 +411,7 @@ async function sendConfirmationEmail(application) {
                 <p>You have 3 days to complete your payment. If payment is not received within this period, your application will be automatically refused.</p>
                 <p>You can check your application status at: <a href="https://bougie-immigration.com/status.html">https://bougie-immigration.com/status.html</a></p>
                 <hr>
-                <p style="color: #6b6a66; font-size: 12px;">Bougie Immigration - Professional Study Immigration Services</p>
+                <p style="color: #6b6a66; font-size: 12px;">AdmissionConReda - Professional Study Immigration Services</p>
             </div>
         </body>
         </html>
@@ -435,8 +435,8 @@ async function sendConfirmationEmail(application) {
 async function sendStatusEmail(application, status, reason = null) {
     const isApproved = status === 'approved';
     const subject = isApproved 
-        ? `Application Approved - Bougie Immigration (${application.application_number})`
-        : `Application Status Update - Bougie Immigration (${application.application_number})`;
+        ? `Application Approved - AdmissionConReda (${application.application_number})`
+        : `Application Status Update - AdmissionConReda (${application.application_number})`;
     
     const html = `
         <!DOCTYPE html>
@@ -444,7 +444,7 @@ async function sendStatusEmail(application, status, reason = null) {
         <head><meta charset="UTF-8"><title>Application Status Update</title></head>
         <body style="font-family: Arial, sans-serif; background: #f4eddb; padding: 20px;">
             <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; padding: 30px;">
-                <h1 style="color: #2c2b28;">Bougie Immigration</h1>
+                <h1 style="color: #2c2b28;">AdmissionConReda</h1>
                 <h2>${isApproved ? 'Application Approved' : 'Application Status Update'}</h2>
                 <p>Dear ${application.first_name} ${application.last_name},</p>
                 <p>Your application (${application.application_number}) has been <strong>${status.toUpperCase()}</strong>.</p>
@@ -452,7 +452,7 @@ async function sendStatusEmail(application, status, reason = null) {
                 ${isApproved ? '<p>Congratulations! Our team will contact you shortly with next steps for the visa application process.</p>' : '<p>If you have any questions about this decision, please contact our support team.</p>'}
                 <p>You can check your application status at: <a href="https://bougie-immigration.com/status.html">https://bougie-immigration.com/status.html</a></p>
                 <hr>
-                <p style="color: #6b6a66; font-size: 12px;">Bougie Immigration - Professional Study Immigration Services</p>
+                <p style="color: #6b6a66; font-size: 12px;">AdmissionConReda - Professional Study Immigration Services</p>
             </div>
         </body>
         </html>
