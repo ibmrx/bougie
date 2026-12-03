@@ -1,5 +1,5 @@
 /**
- * Bougie Immigration - Admin Dashboard
+ * AdmissionConReda - Admin Dashboard
  * Manages application reviews, approvals, rejections, and exports
  * Uses localStorage for data storage with Supabase file URLs
  */
@@ -492,7 +492,7 @@ async function sendStatusEmail(application, status, reason = null) {
     let subject, html;
     
     if (status === 'approved') {
-        subject = 'Application Approved - Bougie Immigration';
+        subject = 'Application Approved - AdmissionConReda';
         html = `
             <!DOCTYPE html><html><body style="font-family:Arial;padding:20px">
             <h2>Application Approved!</h2>
@@ -501,11 +501,11 @@ async function sendStatusEmail(application, status, reason = null) {
             <p><strong>Application Number:</strong> ${application.application_number}</p>
             <p><strong>Destination:</strong> ${destinationName}</p>
             <p>Our team will contact you shortly with next steps.</p>
-            <p>Thank you,<br>Bougie Immigration Team</p>
+            <p>Thank you,<br>AdmissionConReda Team</p>
             </body></html>
         `;
     } else {
-        subject = 'Application Status Update - Bougie Immigration';
+        subject = 'Application Status Update - AdmissionConReda';
         html = `
             <!DOCTYPE html><html><body style="font-family:Arial;padding:20px">
             <h2>Application Status Update</h2>
@@ -514,7 +514,7 @@ async function sendStatusEmail(application, status, reason = null) {
             <p><strong>Application Number:</strong> ${application.application_number}</p>
             <p><strong>Destination:</strong> ${destinationName}</p>
             <p><strong>Reason:</strong> ${escapeHtml(reason)}</p>
-            <p>Thank you,<br>Bougie Immigration Team</p>
+            <p>Thank you,<br>AdmissionConReda Team</p>
             </body></html>
         `;
     }
@@ -527,7 +527,7 @@ async function sendStatusEmail(application, status, reason = null) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                from: 'Bougie Immigration <onboarding@resend.dev>',
+                from: 'AdmissionConReda <onboarding@resend.dev>',
                 to: [application.email],
                 subject: subject,
                 html: html
