@@ -13,6 +13,8 @@ let signatureData = null;
 let canvas, ctx, drawing = false;
 let uploadResults = {};
 
+//sheet
+// ==================== SHEETDB API ====================
 // ==================== SHEETDB API ====================
 const SHEETDB_URL = 'https://sheetdb.io/api/v1/bfop7u9vgn5lp';
 
@@ -54,15 +56,14 @@ async function deleteSheetRow(rowId) {
     return response.json();
 }
 
-// ==================== CLOUDINARY API ====================
-const CLOUDINARY_CLOUD_NAME = 'dtqokf3fl';
+const CLOUDINARY_CLOUD_NAME = 'dtqokf3fl'; 
 const CLOUDINARY_UPLOAD_PRESET = 'bougie_uploads';
 
 async function uploadToCloudinary(file, documentType) {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-
+    
     const response = await fetch(
         `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/upload`,
         {
@@ -70,30 +71,27 @@ async function uploadToCloudinary(file, documentType) {
             body: formData
         }
     );
-
+    
     const data = await response.json();
-    if (!response.ok || !data.secure_url) {
-        throw new Error(data.error?.message || `Failed to upload ${documentType}`);
-    }
     return data.secure_url;
 }
 
 async function uploadAllDocumentsToCloudinary(applicationNumber) {
     const results = {};
-
+    
     for (const [docId, file] of Object.entries(selectedFiles)) {
         try {
             const url = await uploadToCloudinary(file, docId);
             results[docId] = url;
-            console.log(`Uploaded ${docId} for ${applicationNumber}: ${url}`);
+            console.log(`Uploaded ${docId}: ${url}`);
         } catch (error) {
             console.error(`Failed to upload ${docId}:`, error);
             results[docId] = { error: error.message };
         }
     }
-
-    const receiptFile = document.getElementById('receiptFile')?.files?.[0];
-    if (receiptFile && paymentStatus === 'paid') {
+    
+    const receiptFile = document.getElementById('receiptFile')?.files[0];
+    if (receiptFile && paymentStatus === 'paid_pending') {
         try {
             const url = await uploadToCloudinary(receiptFile, 'payment_receipt');
             results['payment_receipt'] = url;
@@ -101,7 +99,7 @@ async function uploadAllDocumentsToCloudinary(applicationNumber) {
             results['payment_receipt'] = { error: error.message };
         }
     }
-
+    
     return results;
 }
 
@@ -165,15 +163,10 @@ const DOCUMENT_REQUIREMENTS = {
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
 
-// ==================== HELPERS ====================
-function showError(message) {
-    alert(message);
-}
-
 // ==================== EMAILJS EMAIL FUNCTION ====================
 async function sendConfirmationEmail(application, appNumber, deadline) {
     const destinationName = application.destination === 'italy' ? 'Italy' : 'France';
-
+    
     const templateParams = {
         to_email: application.email,
         reply_to: application.email,
@@ -185,12 +178,12 @@ async function sendConfirmationEmail(application, appNumber, deadline) {
         destination: destinationName,
         yearOfStudies: application.year_of_study,
         submissionDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-        paymentStatus: application.payment_status === 'paid' ? 'Paid (Pending Verification)' : 'Pending',
+        paymentStatus: 'Pending',
         paymentDeadline: deadline.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
         statusCheckUrl: 'https://bougie-five.vercel.app/status.html',
         currentYear: new Date().getFullYear()
     };
-
+    
     try {
         const response = await emailjs.send('service_rbx0k6d', 'template_m4pm26p', templateParams);
         console.log('Confirmation email sent:', response);
@@ -202,10 +195,10 @@ async function sendConfirmationEmail(application, appNumber, deadline) {
 }
 
 // ==================== FORM FUNCTIONS ====================
-function initApplicationForm(destination = 'italy') {
+function initApplicationForm(destination) {
     applicationData.destination = destination;
-    applicationData.documentRequirements = DOCUMENT_REQUIREMENTS[destination] || DOCUMENT_REQUIREMENTS.italy;
-
+    applicationData.documentRequirements = DOCUMENT_REQUIREMENTS[destination];
+    
     setupStepNavigation();
     setupFormListeners();
     setupDocumentUploads();
@@ -213,7 +206,7 @@ function initApplicationForm(destination = 'italy') {
     initSignatureCanvas();
     setupPrivacyPolicyModal();
     loadDestinationContent(destination);
-    createUploadSection('bachelorDocs', applicationData.documentRequirements.bachelor);
+    createUploadSection('bachelorDocs', DOCUMENT_REQUIREMENTS[destination].bachelor);
     validateStep1();
     setupSuccessModal();
 
@@ -226,25 +219,6 @@ function initApplicationForm(destination = 'italy') {
             }
         });
     }
-
-    const submitBtn = document.getElementById('submitBtn');
-    if (submitBtn) {
-        submitBtn.addEventListener('click', submitApplication);
-    }
-
-    updateStepDisplay();
-}
-
-function setupSuccessModal() {
-    const successModal = document.getElementById('successModal');
-    const successOkBtn = document.getElementById('successOkBtn');
-
-    if (successOkBtn && successModal) {
-        successOkBtn.addEventListener('click', () => {
-            successModal.style.display = 'none';
-            window.location.href = 'index.html';
-        });
-    }
 }
 
 function setupPrivacyPolicyModal() {
@@ -252,26 +226,26 @@ function setupPrivacyPolicyModal() {
     const contractModal = document.getElementById('contractModal');
     const closeModalBtn = document.getElementById('closeContractBtn');
     const acceptContractBtn = document.getElementById('acceptContractBtn');
-
+    
     if (viewContract && contractModal) {
         viewContract.addEventListener('click', (e) => {
             e.preventDefault();
             contractModal.style.display = 'flex';
         });
     }
-
-    if (closeModalBtn && contractModal) {
+    
+    if (closeModalBtn) {
         closeModalBtn.addEventListener('click', () => {
             contractModal.style.display = 'none';
         });
     }
-
-    if (acceptContractBtn && contractModal) {
+    
+    if (acceptContractBtn) {
         acceptContractBtn.addEventListener('click', () => {
             contractModal.style.display = 'none';
         });
     }
-
+    
     if (contractModal) {
         contractModal.addEventListener('click', (e) => {
             if (e.target === contractModal) {
@@ -305,12 +279,12 @@ function createUploadSection(containerId, docs) {
 function initSignatureCanvas() {
     canvas = document.getElementById('signatureCanvas');
     if (!canvas) return;
-
+    
     ctx = canvas.getContext('2d');
-
+    
     function resizeCanvas() {
         const container = canvas.parentElement;
-        const width = Math.max(200, container.clientWidth - 32);
+        const width = container.clientWidth - 32;
         canvas.width = width;
         canvas.height = 150;
         ctx.fillStyle = '#ffffff';
@@ -324,13 +298,13 @@ function initSignatureCanvas() {
             img.src = signatureData;
         }
     }
-
+    
     function getCoordinates(e) {
         const rect = canvas.getBoundingClientRect();
         const scaleX = canvas.width / rect.width;
         const scaleY = canvas.height / rect.height;
         let clientX, clientY;
-        if (e.touches && e.touches.length > 0) {
+        if (e.touches) {
             clientX = e.touches[0].clientX;
             clientY = e.touches[0].clientY;
         } else {
@@ -342,14 +316,14 @@ function initSignatureCanvas() {
             y: (clientY - rect.top) * scaleY
         };
     }
-
+    
     function startDrawing(e) {
         drawing = true;
         const pos = getCoordinates(e);
         ctx.beginPath();
         ctx.moveTo(pos.x, pos.y);
     }
-
+    
     function draw(e) {
         if (!drawing) return;
         e.preventDefault();
@@ -357,23 +331,22 @@ function initSignatureCanvas() {
         ctx.lineTo(pos.x, pos.y);
         ctx.stroke();
     }
-
+    
     function stopDrawing() {
-        if (!drawing) return;
         drawing = false;
         signatureData = canvas.toDataURL();
     }
-
+    
     canvas.addEventListener('mousedown', startDrawing);
     canvas.addEventListener('mousemove', draw);
     canvas.addEventListener('mouseup', stopDrawing);
     canvas.addEventListener('mouseleave', stopDrawing);
-    canvas.addEventListener('touchstart', startDrawing, { passive: false });
-    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
     canvas.addEventListener('touchend', stopDrawing);
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
-
+    
     const clearBtn = document.getElementById('clearSignature');
     if (clearBtn) {
         clearBtn.addEventListener('click', () => {
@@ -388,7 +361,7 @@ function initSignatureCanvas() {
 function setupStepNavigation() {
     const nextButtons = document.querySelectorAll('.nextBtn');
     const prevButtons = document.querySelectorAll('.prevBtn');
-
+    
     nextButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             if (validateCurrentStep()) {
@@ -400,7 +373,7 @@ function setupStepNavigation() {
             }
         });
     });
-
+    
     prevButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             if (currentStep > 1) {
@@ -412,7 +385,7 @@ function setupStepNavigation() {
 }
 
 function validateCurrentStep() {
-    switch (currentStep) {
+    switch(currentStep) {
         case 1: return validateStep1();
         case 2: return validateStep2();
         case 3: return validateStep3();
@@ -426,12 +399,12 @@ function validateStep1() {
     const confirmCertified = document.getElementById('confirmCertified');
     const confirmFinal = document.getElementById('confirmFinal');
     const startBtn = document.getElementById('startBtn');
-
+    
     let isValid = true;
-
+    
     if (confirmCertified && confirmFinal) {
         isValid = confirmCertified.checked && confirmFinal.checked;
-
+        
         if (applicationData.destination === 'campus') {
             const confirmTcf = document.getElementById('confirmTcf');
             if (confirmTcf) {
@@ -439,19 +412,19 @@ function validateStep1() {
             }
         }
     }
-
+    
     if (startBtn) {
         startBtn.disabled = !isValid;
     }
-
+    
     return isValid;
 }
 
 function validateStep2() {
-    const fields = ['firstName', 'lastName', 'birthDate', 'bacDate', 'phone', 'email', 'courses'];
+    const fields = ['firstName', 'lastName', 'birthDate', 'bacDate', 'degree', 'phone', 'email', 'courses'];
     let isValid = true;
     let firstInvalid = null;
-
+    
     for (const fieldId of fields) {
         const field = document.getElementById(fieldId);
         if (field && !field.value.trim()) {
@@ -462,16 +435,7 @@ function validateStep2() {
             field.classList.remove('input-error');
         }
     }
-
-    const degreeField = document.getElementById('degree');
-    if (degreeField && !degreeField.value.trim()) {
-        isValid = false;
-        if (!firstInvalid) firstInvalid = degreeField;
-        degreeField.classList.add('input-error');
-    } else if (degreeField) {
-        degreeField.classList.remove('input-error');
-    }
-
+    
     const emailField = document.getElementById('email');
     if (emailField && emailField.value.trim()) {
         const email = emailField.value.trim();
@@ -483,7 +447,7 @@ function validateStep2() {
             return false;
         }
     }
-
+    
     if (applicationData.destination === 'campus') {
         const tcfStatus = document.getElementById('tcfStatus');
         if (tcfStatus && !tcfStatus.value) {
@@ -495,50 +459,47 @@ function validateStep2() {
             tcfStatus.classList.remove('input-error');
         }
     }
-
+    
     if (!isValid) {
         showError('Please fill all required fields.');
         if (firstInvalid) firstInvalid.focus();
     }
-
+    
     return isValid;
 }
 
 function validateStep3() {
-    const degree = document.getElementById('degree')?.value || 'Bachelor';
+    const degree = document.getElementById('degree')?.value;
     const docList = applicationData.documentRequirements[degree === 'Master' ? 'master' : 'bachelor'];
     const missingDocs = [];
-
+    
     for (const doc of docList) {
         if (doc.required && !selectedFiles[doc.id]) {
             missingDocs.push(doc.name);
         }
     }
-
+    
     if (missingDocs.length > 0) {
         showError(`Please upload the following required documents:\n${missingDocs.join('\n')}`);
         return false;
     }
-
+    
     return true;
 }
 
 function validateStep4() {
-    const paymentOptions = document.querySelectorAll('.payment-option');
-    if (!selectedPaymentMethod && paymentOptions.length === 1) {
-        selectedPaymentMethod = paymentOptions[0].getAttribute('data-payment') || 'stripe';
-    }
-
     if (!selectedPaymentMethod) {
         showError('Please select a payment method.');
         return false;
     }
-
-    if (paymentStatus === 'paid' && !applicationData.receiptUrl) {
-        showError('Please upload your payment receipt.');
-        return false;
+    
+    if (paymentStatus === 'paid_pending') {
+        if (!applicationData.receiptUrl) {
+            showError('Please upload your payment receipt.');
+            return false;
+        }
     }
-
+    
     return true;
 }
 
@@ -548,12 +509,12 @@ function validateStep5() {
         showError('Please read and agree to the Privacy Policy and Contract.');
         return false;
     }
-
+    
     if (!signatureData) {
         showError('Please provide your digital signature by drawing in the signature area.');
         return false;
     }
-
+    
     return true;
 }
 
@@ -565,9 +526,9 @@ function saveCurrentStepData() {
         applicationData.bacDate = document.getElementById('bacDate')?.value;
         applicationData.phone = document.getElementById('phone')?.value.trim();
         applicationData.email = document.getElementById('email')?.value.trim();
-        applicationData.yearOfStudies = document.getElementById('degree')?.value || 'Bachelor';
+        applicationData.yearOfStudies = document.getElementById('degree')?.value;
         applicationData.courses = document.getElementById('courses')?.value.trim();
-
+        
         if (applicationData.destination === 'campus') {
             applicationData.tcfStatus = document.getElementById('tcfStatus')?.value;
         }
@@ -576,11 +537,11 @@ function saveCurrentStepData() {
 
 function updateStepDisplay() {
     const steps = [null, 'step1', 'step2', 'step3', 'step4', 'step5'];
-
+    
     for (let i = 1; i <= totalSteps; i++) {
         const stepElement = document.querySelector(`.step[data-step="${i}"]`);
         const formElement = document.getElementById(steps[i]);
-
+        
         if (i === currentStep) {
             if (stepElement) {
                 stepElement.classList.add('active');
@@ -600,7 +561,7 @@ function updateStepDisplay() {
             if (formElement) formElement.classList.add('hidden');
         }
     }
-
+    
     const container = document.querySelector('.container');
     if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -612,24 +573,23 @@ function setupFormListeners() {
             updateDocumentRequirements();
         });
     }
-
+    
     const confirmCertified = document.getElementById('confirmCertified');
     const confirmFinal = document.getElementById('confirmFinal');
     const confirmTcf = document.getElementById('confirmTcf');
-
+    
     if (confirmCertified) confirmCertified.addEventListener('change', validateStep1);
     if (confirmFinal) confirmFinal.addEventListener('change', validateStep1);
     if (confirmTcf) confirmTcf.addEventListener('change', validateStep1);
-
+    
     const privacyPolicy = document.getElementById('privacyPolicy');
     const submitBtn = document.getElementById('submitBtn');
     if (privacyPolicy && submitBtn) {
-        submitBtn.disabled = !privacyPolicy.checked;
         privacyPolicy.addEventListener('change', (e) => {
             submitBtn.disabled = !e.target.checked;
         });
     }
-
+    
     const inputs = document.querySelectorAll('input, select, textarea');
     inputs.forEach(input => {
         input.addEventListener('input', () => {
@@ -642,10 +602,10 @@ function updateDocumentRequirements() {
     const applyingDegree = document.getElementById('degree')?.value;
     const bachelorDiv = document.getElementById('bachelorDocs');
     const masterDiv = document.getElementById('masterDocs');
-
+    
     if (bachelorDiv) bachelorDiv.innerHTML = '';
     if (masterDiv) masterDiv.innerHTML = '';
-
+    
     if (applyingDegree === 'Master') {
         if (bachelorDiv) bachelorDiv.classList.add('hidden');
         if (masterDiv) {
@@ -667,70 +627,54 @@ function setupDocumentUploads() {
     attachUploadHandlers();
 }
 
-function handleFileInputChange(e) {
-    const input = e.target;
-    const docId = input.getAttribute('data-id');
-    const upload = input.closest('.file-upload');
-    const file = input.files?.[0];
-    if (!file || !docId || !upload) return;
-
-    if (!validateFile(file)) {
-        input.value = '';
-        return;
-    }
-
-    selectedFiles[docId] = file;
-
-    const fileList = upload.nextElementSibling;
-    if (fileList && fileList.classList.contains('file-list')) {
-        fileList.innerHTML = `<div class="file-item"><span><i class="fas fa-file"></i> ${file.name.substring(0, 30)}</span><button type="button" onclick="removeDocument('${docId}', this)"><i class="fas fa-trash"></i></button></div>`;
-    }
-
-    upload.innerHTML = `<i class="fas fa-check-circle"></i><p>File ready: ${file.name.substring(0, 25)}</p><input type="file" data-id="${docId}" accept=".pdf,.jpg,.jpeg,.png" style="display:none">`;
-    const newInput = upload.querySelector('input[type="file"]');
-    if (newInput) {
-        newInput.addEventListener('change', handleFileInputChange);
-    }
-}
-
 function attachUploadHandlers() {
     document.querySelectorAll('.file-upload').forEach(upload => {
-        const docId = upload.getAttribute('data-id');
         const input = upload.querySelector('input[type="file"]');
-
-        if (input && docId) {
-            input.setAttribute('data-id', docId);
-            if (!input.hasAttribute('data-attached')) {
-                input.setAttribute('data-attached', 'true');
-                input.addEventListener('change', handleFileInputChange);
-            }
-        }
-
-        if (!upload.hasAttribute('data-click-attached')) {
-            upload.setAttribute('data-click-attached', 'true');
+        const docId = upload.getAttribute('data-id');
+        
+        if (input && !input.hasAttribute('data-attached')) {
+            input.setAttribute('data-attached', 'true');
+            
             upload.addEventListener('click', (e) => {
-                const currentInput = upload.querySelector('input[type="file"]');
-                if (currentInput && e.target !== currentInput) {
-                    currentInput.click();
+                e.stopPropagation();
+                if (e.target !== input) input.click();
+            });
+            
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                if (!validateFile(file)) {
+                    input.value = '';
+                    return;
+                }
+                
+                selectedFiles[docId] = file;
+                
+                const fileList = upload.nextElementSibling;
+                if (fileList && fileList.classList.contains('file-list')) {
+                    fileList.innerHTML = `<div class="file-item"><span><i class="fas fa-file"></i> ${file.name.substring(0, 30)}</span><button onclick="removeDocument('${docId}', this)"><i class="fas fa-trash"></i></button></div>`;
+                }
+                
+                upload.innerHTML = `<i class="fas fa-check-circle"></i><p>File ready: ${file.name.substring(0, 25)}</p><input type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none">`;
+                const newInput = upload.querySelector('input');
+                if (newInput) {
+                    newInput.setAttribute('data-id', docId);
+                    newInput.addEventListener('change', arguments.callee);
                 }
             });
         }
     });
 }
 
-window.removeDocument = function (docId, button) {
+window.removeDocument = function(docId, button) {
     delete selectedFiles[docId];
     const fileItem = button.closest('.file-item');
     if (fileItem) fileItem.remove();
-
+    
     const upload = document.querySelector(`.file-upload[data-id="${docId}"]`);
     if (upload) {
-        upload.innerHTML = `<i class="fas fa-cloud-upload-alt"></i><p>Click to upload</p><input type="file" data-id="${docId}" accept=".pdf,.jpg,.jpeg,.png" style="display:none">`;
-        const newInput = upload.querySelector('input[type="file"]');
-        if (newInput) {
-            newInput.setAttribute('data-attached', 'true');
-            newInput.addEventListener('change', handleFileInputChange);
-        }
+        upload.innerHTML = `<i class="fas fa-cloud-upload-alt"></i><p>Click to upload</p><input type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none">`;
         const fileList = upload.nextElementSibling;
         if (fileList) fileList.innerHTML = '';
     }
@@ -741,12 +685,12 @@ function validateFile(file) {
         showError(`File "${file.name}" exceeds 5MB limit.`);
         return false;
     }
-
+    
     if (!ALLOWED_FILE_TYPES.includes(file.type)) {
         showError(`File "${file.name}" is not allowed. Please upload PDF, JPG, or PNG files.`);
         return false;
     }
-
+    
     return true;
 }
 
@@ -756,13 +700,7 @@ function setupPaymentHandlers() {
     const payLaterBtn = document.getElementById('payLaterBtn');
     const receiptUpload = document.getElementById('receiptUpload');
     const paymentNextBtn = document.getElementById('paymentNextBtn');
-
-    // Auto-select if only one payment option exists (e.g., Stripe)
-    if (paymentOptions.length === 1) {
-        paymentOptions[0].classList.add('selected');
-        selectedPaymentMethod = paymentOptions[0].getAttribute('data-payment') || 'stripe';
-    }
-
+    
     // Payment method selection
     paymentOptions.forEach(option => {
         option.addEventListener('click', () => {
@@ -771,33 +709,26 @@ function setupPaymentHandlers() {
             selectedPaymentMethod = option.getAttribute('data-payment');
         });
     });
-
+    
     // Pay Now button - shows upload widget
     if (payNowBtn) {
         payNowBtn.addEventListener('click', () => {
-            if (!selectedPaymentMethod && paymentOptions.length > 0) {
-                paymentOptions[0].classList.add('selected');
-                selectedPaymentMethod = paymentOptions[0].getAttribute('data-payment') || 'stripe';
-            }
             paymentStatus = 'paid';
             if (receiptUpload) receiptUpload.classList.remove('hidden');
-            if (paymentNextBtn) paymentNextBtn.disabled = !applicationData.receiptUrl;
+            // Disable next button until receipt is uploaded
+            if (paymentNextBtn) paymentNextBtn.disabled = true;
         });
     }
-
+    
     // Pay Later button - no upload needed
     if (payLaterBtn) {
         payLaterBtn.addEventListener('click', () => {
-            if (!selectedPaymentMethod && paymentOptions.length > 0) {
-                paymentOptions[0].classList.add('selected');
-                selectedPaymentMethod = paymentOptions[0].getAttribute('data-payment') || 'stripe';
-            }
             paymentStatus = 'pending';
             if (receiptUpload) receiptUpload.classList.add('hidden');
             if (paymentNextBtn) paymentNextBtn.disabled = false;
         });
     }
-
+    
     // CLOUDINARY WIDGET FOR RECEIPT UPLOAD
     const uploadBtn = document.getElementById('uploadReceiptBtn');
     const receiptUrlInput = document.getElementById('receiptUrl');
@@ -805,15 +736,10 @@ function setupPaymentHandlers() {
 
     if (uploadBtn) {
         uploadBtn.addEventListener('click', () => {
-            if (!selectedPaymentMethod && paymentOptions.length > 0) {
-                paymentOptions[0].classList.add('selected');
-                selectedPaymentMethod = paymentOptions[0].getAttribute('data-payment') || 'stripe';
-            }
-
             const widget = cloudinary.createUploadWidget(
                 {
-                    cloudName: CLOUDINARY_CLOUD_NAME,
-                    uploadPreset: CLOUDINARY_UPLOAD_PRESET,
+                    cloudName: 'dtqokf3fl',
+                    uploadPreset: 'bougie_uploads',
                     sources: ['local', 'camera', 'google_drive'],
                     multiple: false,
                     maxFileSize: 5 * 1024 * 1024,
@@ -822,7 +748,7 @@ function setupPaymentHandlers() {
                 (error, result) => {
                     if (!error && result && result.event === 'success') {
                         const url = result.info.secure_url;
-                        if (receiptUrlInput) receiptUrlInput.value = url;
+                        receiptUrlInput.value = url;
                         applicationData.receiptUrl = url;
                         if (receiptPreview) {
                             receiptPreview.innerHTML = `
@@ -834,6 +760,7 @@ function setupPaymentHandlers() {
                                 </div>
                             `;
                         }
+                        // Enable next button after upload
                         if (paymentNextBtn) paymentNextBtn.disabled = false;
                     }
                 }
@@ -848,7 +775,7 @@ function loadDestinationContent(destination) {
     if (bacLabel) {
         bacLabel.innerHTML = 'Baccalaureate Date of Completion <span class="required">*</span>';
     }
-
+    
     const degreeLabel = document.querySelector('label[for="degree"]');
     if (degreeLabel) {
         degreeLabel.innerHTML = 'Applying Degree <span class="required">*</span>';
@@ -857,46 +784,44 @@ function loadDestinationContent(destination) {
 
 async function submitApplication() {
     if (!validateStep5()) return;
-
-    const appNumber = (applicationData.destination === 'italy' ? 'IT' : 'CF') +
-        '-' + new Date().getFullYear() + '-' +
+    
+    const appNumber = (applicationData.destination === 'italy' ? 'IT' : 'CF') + 
+        '-' + new Date().getFullYear() + '-' + 
         Math.random().toString(36).substring(2, 8).toUpperCase();
     const now = new Date();
     const deadline = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
-
+    
     const submitBtn = document.getElementById('submitBtn');
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-    }
-
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading documents...';
+    
     try {
-        uploadResults = await uploadAllDocumentsToCloudinary(appNumber);
-
+        const uploadResults = await uploadAllDocumentsToCloudinary(appNumber);
+        
         const application = {
             id: Date.now().toString(),
             application_number: appNumber,
-            first_name: document.getElementById('firstName')?.value.trim() || '',
-            last_name: document.getElementById('lastName')?.value.trim() || '',
+            first_name: document.getElementById('firstName')?.value || '',
+            last_name: document.getElementById('lastName')?.value || '',
             birth_date: document.getElementById('birthDate')?.value || '',
             bac_date: document.getElementById('bacDate')?.value || '',
-            email: document.getElementById('email')?.value.trim() || '',
-            phone: document.getElementById('phone')?.value.trim() || '',
-            year_of_study: document.getElementById('degree')?.value || 'Bachelor',
-            courses: document.getElementById('courses')?.value.trim() || '',
-            destination: applicationData.destination || 'italy',
+            email: document.getElementById('email')?.value || '',
+            phone: document.getElementById('phone')?.value || '',
+            year_of_study: document.getElementById('degree')?.value || '',
+            courses: document.getElementById('courses')?.value || '',
+            destination: applicationData.destination,
             application_status: 'pending',
             payment_status: paymentStatus || 'pending',
-            payment_method: selectedPaymentMethod || 'stripe',
+            payment_method: selectedPaymentMethod,
             documents: {
-                ...uploadResults,
-                payment_receipt: applicationData.receiptUrl || null
+               ...uploadResults,
+            payment_receipt: applicationData.receiptUrl || null
             },
             signature: signatureData,
             created_at: now.toISOString(),
             payment_deadline: deadline.toISOString()
         };
-
+        
         if (applicationData.destination === 'campus') {
             application.tcf_status = document.getElementById('tcfStatus')?.value;
         }
@@ -904,23 +829,53 @@ async function submitApplication() {
         const saveResult = await saveToSheet(application);
         console.log('Save result:', saveResult);
 
+        // Send confirmation email via EmailJS
         await sendConfirmationEmail(application, appNumber, deadline);
-
+        
         const successAppNumber = document.getElementById('successAppNumber');
         if (successAppNumber) {
             successAppNumber.innerHTML = `<strong>Application Number: ${appNumber}</strong>`;
         }
-
+        
         const successModal = document.getElementById('successModal');
         if (successModal) {
             successModal.style.display = 'flex';
         }
+        
     } catch (error) {
         console.error('Submission error:', error);
-        showError('There was an error submitting your application. Please try again.');
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = 'Submit Application';
-        }
+        showError(`Failed to submit application: ${error.message}`);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Submit Application';
     }
 }
+
+
+function showError(message) {
+    alert(message);
+}
+
+function setupSuccessModal() {
+    const successOkBtn = document.getElementById('successOkBtn');
+    if (successOkBtn) {
+        successOkBtn.onclick = () => {
+            window.location.href = 'index.html';
+        };
+    }
+}
+
+// Initialize when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    const destination = document.body.getAttribute('data-destination') || 
+                        (window.location.pathname.includes('italy') ? 'italy' : 'campus');
+    initApplicationForm(destination);
+    
+    const submitBtn = document.getElementById('submitBtn');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', submitApplication);
+    }
+});
+
+window.initApplicationForm = initApplicationForm;
+window.submitApplication = submitApplication;
+window.removeDocument = removeDocument;
