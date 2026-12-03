@@ -13,6 +13,11 @@ let signatureData = null;
 let canvas, ctx, drawing = false;
 let uploadResults = {};
 
+function formatForSheet(value) {
+    if (!value) return '';
+    return '\u00A0' + value;
+}
+
 //sheet
 // ==================== SHEETDB API ====================
 // ==================== SHEETDB API ====================
@@ -102,6 +107,8 @@ async function uploadAllDocumentsToCloudinary(applicationNumber) {
     
     return results;
 }
+
+
 
 // ==================== DOCUMENT REQUIREMENTS ====================
 const DOCUMENT_REQUIREMENTS = {
@@ -516,6 +523,7 @@ function validateStep5() {
     return true;
 }
 
+
 function saveCurrentStepData() {
     if (currentStep === 2) {
         applicationData.firstName = document.getElementById('firstName')?.value.trim();
@@ -801,8 +809,8 @@ async function submitApplication() {
             application_number: appNumber,
             first_name: document.getElementById('firstName')?.value || '',
             last_name: document.getElementById('lastName')?.value || '',
-            birth_date: document.getElementById('birthDate')?.value || '',
-            bac_date: document.getElementById('bacDate')?.value || '',
+            birth_date: formatForSheet(document.getElementById('birthDate')?.value),
+            bac_date: formatForSheet(document.getElementById('bacDate')?.value),
             email: document.getElementById('email')?.value || '',
             phone: document.getElementById('phone')?.value || '',
             year_of_study: document.getElementById('degree')?.value || '',
